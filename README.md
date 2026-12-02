@@ -13,7 +13,7 @@
   <img src="https://github.com/allonsy-studio/.github/blob/main/assets/tag-rule.gif" alt="" height="30" />
 </p>
 
-<p align="center"><b></b></p>
+<p align="center"><b>Documentation metadata for WebC components, from the comments already in the file.</b></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@allons-y/webc-docs">
