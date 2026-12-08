@@ -36,5 +36,8 @@
   },
   "devDependencies": {
     "custom-elements-manifest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
