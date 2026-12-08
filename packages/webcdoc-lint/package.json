@@ -36,5 +36,8 @@
   },
   "devDependencies": {
     "@allons-y/webcdoc": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

@@ -10,5 +10,8 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
