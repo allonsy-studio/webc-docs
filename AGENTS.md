@@ -7,27 +7,32 @@ covers this repository only.
 
 ## Stack
 
-- Yarn 4 (`nodeLinker: node-modules`), Node 24 (see `.nvmrc`), ESM only
+- Yarn 4 (`nodeLinker: node-modules`), Node 26 (see `.nvmrc`; 24 is the oldest supported, and CI tests both), ESM only
 - TypeScript 5 with `tsc` emitting `dist/` and declarations
 - Vitest for tests
-- opx (`@allons-y/opx-cli`, `opx-lint-js`, `opx-lint-json`, `opx-lint-md`) for lint and format
+- opx (`@allons-y/opx-cli`, `opx-lint-js`, `opx-lint-ts`, `opx-lint-json`, `opx-lint-md`) for lint and format
+- `@allons-y/opx-release` (`opx release`, which wraps Changesets) for versions and publishing
 
 ## Commands
 
-| Command          | Purpose                                                      |
-| ---------------- | ------------------------------------------------------------ |
-| `yarn install`   | Install dependencies (run `corepack enable` first)           |
-| `yarn lint`      | Lint JS, TS, JSON, and Markdown via `opx lint`               |
-| `yarn format`    | Apply lint fixes via `opx lint --fix`                        |
-| `yarn build`     | Build every workspace in dependency order                    |
-| `yarn typecheck` | Type-check `src` and `test` in every workspace (build first) |
-| `yarn test`      | Run Vitest in every workspace                                |
+| Command                 | Purpose                                                      |
+| ----------------------- | ------------------------------------------------------------ |
+| `yarn install`          | Install dependencies (run `corepack enable` first)           |
+| `yarn lint`             | Lint JS, TS, JSON, and Markdown via `opx lint`               |
+| `yarn format`           | Apply lint fixes via `opx lint --fix`                        |
+| `yarn build`            | Build every workspace in dependency order                    |
+| `yarn typecheck`        | Type-check `src` and `test` in every workspace (build first) |
+| `yarn test`             | Run Vitest in every workspace                                |
+| `yarn changeset`        | Record a change for the next release                         |
+| `yarn run version`      | Bump versions, write changelogs, refresh the lockfile        |
+| `yarn release`          | Build, then publish packages not yet on the registry         |
 
 Run one workspace's tests from the repository root with
 `yarn vitest run --project <name>`, for example
 `yarn vitest run --project @allons-y/webcdoc`. Add `-u` to update snapshots.
 `yarn workspace <name> run test` does not work, because `vitest` is declared only at the
-root.
+root. Likewise `yarn version` is Yarn's own command, so the version script runs as
+`yarn run version`.
 
 ## Layout
 
@@ -56,9 +61,11 @@ Layout, naming, and techniques follow the org's
   from `.license-header.js`.
 - Code comments are short JSDoc. Explanations belong in commit bodies and docs.
 - Use US spelling in code, docs, and file names.
+- Read `package.json` with a JSON import (`import pkgJson from "../package.json" with { type: "json" };`), not `createRequire` or `readFileSync`. Everything here is ESM.
 
 ## Commits & attribution
 
+- Pull requests are squash-merged: the PR title becomes the commit subject & the commit messages its body, so the title must be a valid Conventional Commits subject.
 - Conventional Commits with lowercase, imperative subjects and no trailing period.
 - Commit author and committer: `Cassondra Roberts <1840295+castastrophe@users.noreply.github.com>`.
 - No AI attribution in commits, PRs, or comments: no `Co-Authored-By` trailers, no
