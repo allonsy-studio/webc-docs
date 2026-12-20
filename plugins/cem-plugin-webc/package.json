@@ -1,6 +1,6 @@
 {
   "name": "@allons-y/cem-plugin-webc",
-  "version": "0.1.0-beta.0",
+  "version": "0.1.0",
   "description": "Custom Elements Manifest analyzer plugin for WebC components.",
   "license": "MPL-2.0",
   "author": "Cassondra Roberts <1840295+castastrophe@users.noreply.github.com> (https://allons-y.studio)",
@@ -26,17 +26,12 @@
   "peerDependencies": {
     "@custom-elements-manifest/analyzer": "^0.10.0"
   },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "ci": "yarn build",
     "test": "vitest run"
-  },
-  "devDependencies": {
-    "@custom-elements-manifest/analyzer": "^0.10.0",
-    "custom-elements-manifest": "^2.1.0"
-  },
-  "dependencies": {
-    "@allons-y/webcdoc": "workspace:^",
-    "parse5": "^8.1.0"
   }
 }
